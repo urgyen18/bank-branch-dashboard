@@ -3,3 +3,4 @@ sqlalchemy>=2
 psycopg[binary]
 streamlit
 pytest
+python-dotenv
