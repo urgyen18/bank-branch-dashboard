@@ -19,13 +19,13 @@ def get_engine(url: str | None = None):
 
 
 def create_schema(engine) -> None:
-    """Create the tables (safe to run more than once)."""
-    sql = (SQL_DIR / "schema.sql").read_text()
-    with engine.begin() as conn:
-        for statement in sql.split(";"):
-            if statement.strip():
-                conn.execute(text(statement))
-
+    """Create the tables and views (safe to run more than once)."""
+    for filename in ["schema.sql", "views.sql"]:
+        sql = (SQL_DIR / filename).read_text()
+        with engine.begin() as conn:
+            for statement in sql.split(";"):
+                if statement.strip():
+                    conn.execute(text(statement))
 
 def load_employees(engine, csv_path) -> int:
     """Load the CSV into employees_by_province. Returns the table's row count."""
