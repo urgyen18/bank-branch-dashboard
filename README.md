@@ -1,6 +1,6 @@
 # Bank Branch & Workforce Dashboard
 
-**Status: in progress (December 2026)**
+**Live dashboard:** https://your-app-name.streamlit.app
 
 Where are Canada's biggest banks opening and closing branches, and how is their workforce spread across the provinces?
 
